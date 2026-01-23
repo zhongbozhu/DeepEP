@@ -163,7 +163,7 @@ class Buffer:
                 current_device = int(visible_devices[current_device])
 
             assert current_device in device_mapping, f"Current CUDA device {current_device} not found in DEEP_EP_DEVICE_TO_HCA_MAPPING"
-            os.environ['NVSHMEM_ENABLE_PE_MAPPING'] = '1'
+            os.environ['NVSHMEM_ENABLE_NIC_PE_MAPPING'] = '1'
             os.environ['NVSHMEM_HCA_LIST'] = device_mapping[current_device]
 
     def destroy(self):
